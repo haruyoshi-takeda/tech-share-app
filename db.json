@@ -1,0 +1,18 @@
+{
+  "articles": [
+    {
+      "id": "2",
+      "title": "React Routerの使い方",
+      "content": "## React Routerとは\nページ遷移を管理するライブラリです。",
+      "author": "Tech Hanako",
+      "createdAt": "2026-05-15"
+    },
+    {
+      "title": "マークダウンのテスト",
+      "content": "\n# Reactについて\n\nReactはJavaScriptのライブラリです。\n\n## Reactの特徴\n\n- コンポーネント単位で開発できる\n- 画面を動的に更新できる\n- コードを再利用できる\n\n## useStateについて\n\n**useState**は状態を管理するためのフックです。\n\n## サンプルコード\n\n```javascript\nconst [count, setCount] = useState(0);\nconsole.log(count);\n```\n",
+      "author": "Tech Taro",
+      "createdAt": "2026-12-13",
+      "id": "GMuU4HJA4CQ"
+    }
+  ]
+}
