@@ -1,18 +1,18 @@
 {
   "articles": [
     {
-      "id": "2",
-      "title": "React Routerの使い方",
-      "content": "## React Routerとは\nページ遷移を管理するライブラリです。",
-      "author": "Tech Hanako",
-      "createdAt": "2026-05-15"
+      "id": "1",
+      "title": "React Hooksの完全理解",
+      "content": "## React Hooksとは\n\nReact Hooksは、reactの関数コンポーネントで状態管理などを行うための機能です。\n\n## 主なHooks\n\n- useState：状態を管理する\n- useEffect：副作用を扱う\n- useContext：データを共有する",
+      "author": "Tech Taro",
+      "createdAt": "2026-05-14"
     },
     {
-      "title": "マークダウンのテスト",
-      "content": "\n# Reactについて\n\nReactはJavaScriptのライブラリです。\n\n## Reactの特徴\n\n- コンポーネント単位で開発できる\n- 画面を動的に更新できる\n- コードを再利用できる\n\n## useStateについて\n\n**useState**は状態を管理するためのフックです。\n\n## サンプルコード\n\n```javascript\nconst [count, setCount] = useState(0);\nconsole.log(count);\n```\n",
-      "author": "Tech Taro",
-      "createdAt": "2026-12-13",
-      "id": "GMuU4HJA4CQ"
+      "id": "2",
+      "title": "Tailwind CSSで爆速コーディング",
+      "content": "## Tailwind CSSとは\n\nユーティリティクラスを使用して効率的にデザインを実装できるCSSフレームワークです。\n\n## 特徴\n\n- スタイルを簡単に指定できる\n- レスポンシブデザインに対応している\n- 開発効率を向上できる",
+      "author": "Front Engineer",
+      "createdAt": "2026-05-15"
     }
   ]
 }
