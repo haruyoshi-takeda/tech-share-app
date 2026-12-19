@@ -1,8 +1,9 @@
-
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import { useAuth } from '../contexts/AuthContext';
+
+const API_URL = import.meta.env.VITE_API_URL;
 
 export default function Editor() {
   const { id } = useParams();
@@ -20,7 +21,7 @@ export default function Editor() {
     }
 
     if (isEditMode) {
-      fetch(`http://localhost:3000/articles/${id}`)
+      fetch(`${API_URL}/articles/${id}`)
         .then(response => response.json())
         .then(data => {
           if (data.author !== user.name) {
@@ -52,8 +53,8 @@ export default function Editor() {
     };
 
     const url = isEditMode
-      ? `http://localhost:3000/articles/${id}`
-      : 'http://localhost:3000/articles';
+      ? `${API_URL}/articles/${id}`
+      : `${API_URL}/articles`;
 
     const method = isEditMode ? 'PATCH' : 'POST';
 

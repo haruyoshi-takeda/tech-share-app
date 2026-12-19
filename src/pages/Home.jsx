@@ -2,13 +2,15 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useSearch } from '../hooks/useSearch';
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 export default function Home() {
   const [articles, setArticles] = useState([]);
 
   const { searchQuery, setSearchQuery, filteredArticles } = useSearch(articles);
 
   useEffect(() => {
-    fetch('http://localhost:3000/articles')
+    fetch(`${API_URL}/articles`)
       .then(response => response.json())
       .then(data => setArticles(data));
   }, []);

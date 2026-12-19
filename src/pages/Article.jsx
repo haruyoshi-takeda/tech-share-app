@@ -1,8 +1,9 @@
-
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import { useAuth } from '../contexts/AuthContext';
+
+const API_URL = import.meta.env.VITE_API_URL;
 
 export default function Article() {
   const { id } = useParams();
@@ -11,7 +12,7 @@ export default function Article() {
   const [article, setArticle] = useState(null);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/articles/${id}`)
+    fetch(`${API_URL}/articles/${id}`)
       .then(response => response.json())
       .then(data => setArticle(data));
   }, [id]);
@@ -19,7 +20,7 @@ export default function Article() {
   const handleDelete = async () => {
     if (!window.confirm('この記事を削除しますか？')) return;
 
-    await fetch(`http://localhost:3000/articles/${id}`, {
+    await fetch(`${API_URL}/articles/${id}`, {
       method: 'DELETE'
     });
 
