@@ -1,16 +1,87 @@
-# React + Vite
+# TechShare - 技術記事共有アプリ
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## アプリの概要
 
-Currently, two official plugins are available:
+技術的な知識や学習した内容を記事として投稿・共有できるWebアプリケーションです。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### 主な機能
 
-## React Compiler
+- 記事の一覧表示・詳細表示
+- 記事の新規作成・編集・削除
+- マークダウン形式での記事作成
+- リアルタイムプレビュー
+- ログイン・ログアウト
+- 投稿者本人のみ編集・削除できる画面制御
+- タイトル・本文による記事検索
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 技術スタックと選んだ理由
 
-## Expanding the ESLint configuration
+| 技術         | 使用目的・選んだ理由                     |
+| ------------ | ---------------------------------------- |
+| React        | コンポーネント単位で画面を管理するため   |
+| Vite         | 開発環境の構築やビルドを効率的に行うため |
+| JavaScript   | 画面操作やAPI通信を実装するため          |
+| Tailwind CSS | 効率的に画面のデザインを整えるため       |
+| React Router | ページ間の画面遷移を管理するため         |
+| json-server  | 簡易的なREST APIを構築するため           |
+| Git・GitHub  | ソースコードのバージョン管理を行うため   |
+| Vercel       | フロントエンドを公開するため             |
+| Render       | バックエンドを公開するため               |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 工夫した点・難しかった点
+
+- useMemoを使用し、不要な検索処理の再実行を抑えた。
+- 記事作成・編集時にマークダウンのプレビューをリアルタイムで表示できるようにした。
+- APIの接続先を環境変数で管理し、開発環境と本番環境を切り替えられるようにした。
+- Visual Studioを使用して開発したことはあったが、Node.jsやReact、Viteなど、勝手が全然違うため、それぞれの技術の役割や関係を理解することが難しかった。
+
+## デモURL
+
+https://tech-share-app-peach.vercel.app/
+
+## ローカルでの起動手順
+
+### 必要な環境
+
+- Node.js
+- npm
+- Git
+
+### ① リポジトリを取得する
+
+```bash
+git clone https://github.com/haruyoshi-takeda/tech-share-app.git
+cd tech-share-app
+```
+
+### ② 必要なライブラリをインストールする
+
+```bash
+npm install
+```
+
+### ③ 環境変数を設定する
+
+プロジェクト直下に.envファイルを作成し、以下を記述する。
+
+```env
+VITE_API_URL=http://localhost:3000
+```
+
+### ④ フロントエンドを起動する
+
+```bash
+npm run dev
+```
+
+### ⑤ バックエンドを起動する
+
+別のターミナルを開き、以下を実行する。
+
+```bash
+npm run server
+```
+
+### ⑥ ブラウザで以下のURLにアクセスする。
+
+http://localhost:5173
